@@ -1,0 +1,279 @@
+# FILE_TYPES.yaml - The Homestead's Guard Dog: file types that deserve a sniff before you open them
+# The Digital Homestead by MISC - Own Your Stack - version 1.0 (2026-12-03) - CC BY 4.0
+#
+# WHO WE ARE
+#   MISC builds AI workflows that the people using them own: plain files, any app, their own hardware.
+#   This list is free. If you want help building your own local AI stack, or a full audit of the one you
+#   have, book a call: https://bookings.cloud.microsoft/bookwithme/user/7ff2f9ffa46d4c2695b8743bd8d55027@misc.construction?anonymous&ismsaljsauthenabled&ep=plink
+#
+# THE RULES THIS FILE SERVES (our own working rules, kept in plain view)
+#   Transparency, not trust - nothing here asks you to trust it. Every source is named, every type we added
+#                             is marked as ours, the lists can be checked against their sources, and the
+#                             Guard Dog lets a file through because you can show what it is, never because
+#                             of what it says about itself.
+#
+# THE PUPPY
+#   PUPPY.yaml beside this file is the recipe this list was built from. Give it to your AI to raise your own
+#   Guard Dog from the published sources, step by step, with a check at every step.
+#
+# HOW TO USE THIS FILE
+#   A person can read it top to bottom. An AI can read it and build a checker for your own computer
+#   (Windows, Mac or Linux). Nothing in this file runs; it is a list, written in plain words.
+#
+# WHERE THE LIST COMES FROM (cited, not invented)
+#   outlook - Microsoft, "Blocked attachments in Outlook" (133 types)
+#             https://support.microsoft.com/en-us/office/blocked-attachments-in-outlook-434752e1-02d3-4e90-9124-8b81e49a8519
+#   gmail   - Google, "File types blocked in Gmail" (54 types)  https://support.google.com/mail/answer/6590
+#   owasp   - OWASP File Upload Cheat Sheet (name tricks, archives, server files)
+#             https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html
+#   Every type in "extensions" appears in the Outlook or Gmail list; a script checks this on every version.
+#   Types we added ourselves sit apart, in "added_by_misc", so you can always tell their list from ours.
+#   A group with an empty "extensions" list holds only our additions (the mail services do not block those
+#   types outright; Gmail, for one, looks inside archives instead).
+#
+# HOW ENTRIES ARE WRITTEN
+#   Most entries are an extension (".exe": match the end of the name, in any capitalization). A few are whole
+#   file names (web.config, .htaccess: match the full name). "platforms" is for the reader; a checker can ignore it.
+#   If you write code, your own scripts will show up. That is expected: add them to your_expected_list.
+#
+# SERIOUSNESS (words borrowed from the CVSS severity ratings; we do not compute CVSS scores)
+#   critical - runs code the moment you open or double-click it
+#   high     - runs code with one more click, changes your system, or hides other files inside it
+#   medium   - can carry something harmful that a scan cannot see
+#   low      - blocked by a mail service, but mostly data; listed because a bad file can wear any name
+
+rules:
+  - "Not on this list does not mean safe. This list says where to look first, nothing more."
+  - "An extension is a label, not proof. Anyone can rename a file. Check what a file really is before
+     trusting its name (on Mac or Linux the 'file' command; on any system, open it in a plain text editor)."
+  - "Blocking by list is weak protection on its own (OWASP). Where you can, allow only the few types you
+     expect, and question everything else."
+  - "For an AI building a checker from this file: read every extension as text. Some YAML readers turn an
+     unquoted .inf into the number infinity; it is quoted below for that reason."
+  - "Your computer may hide extensions. Turn on 'show file extensions' so invoice.pdf.exe looks like what it is."
+
+file_types:
+
+  - id: programs
+    what_it_is: Programs and the pieces programs load.
+    why_risky: Opening one runs it, with your permissions.
+    before_you_open: Do not open. Ask where it came from and why you were sent a program at all.
+    seriousness: critical
+    platforms: [windows, mac, linux]
+    extensions: [.exe, .com, .scr, .pif, .cpl, .dll, .sys, .vxd, .ex, .ex_, .app, .prg, .gadget, .lib, .bgi]
+    added_by_misc: [.bin, .run, .appimage]
+
+  - id: installers
+    what_it_is: Installers, app packages and add-ons for browsers and editors.
+    why_risky: An installer is a program that asks for more permission than a program usually gets.
+    before_you_open: Install only from the maker's own site or store, never from an attachment or a link someone sent.
+    seriousness: critical
+    platforms: [windows, mac, linux, android]
+    extensions: [.msi, .msp, .mst, .msu, .msix, .msixbundle, .appx, .appxbundle, .cab, .diagcab, .diagcfg,
+      .diagpkg, .apk, .jar, .jnlp, .application, .appref-ms, .xbap, .dmg, .osd]
+    added_by_misc: [.pkg, .deb, .rpm, .crx, .xpi, .vsix]
+
+  - id: scripts
+    what_it_is: Plain-text instructions that a built-in program carries out.
+    why_risky: Readable, so they look harmless, but double-clicking one runs every line.
+    before_you_open: Open it in a plain text editor and read it. Never double-click it. Encoded versions (.vbe, .jse) cannot be read, which is itself a warning.
+    seriousness: critical
+    platforms: [windows, mac, linux]
+    extensions: [.bat, .cmd, .ps1, .ps1xml, .ps2, .ps2xml, .psc1, .psc2, .psd1, .psdm1, .pssc, .msh, .msh1,
+      .msh2, .mshxml, .msh1xml, .msh2xml, .vb, .vbs, .vbe, .vbp, .js, .jse, .mjs, .ws, .wsf, .wsc, .wsh, .sct,
+      .py, .pyc, .pyo, .pyw, .pyz, .pyzw, .pl, .csh, .ksh, .bas, .nsh, .pcd]
+    added_by_misc: [.sh, .bash, .zsh, .command, .scpt, .applescript, .rb, .lua]
+
+  - id: web_apps_and_help_files
+    what_it_is: Web pages and help files that open in a program able to run code.
+    why_risky: An .hta or .chm runs with the power of a program, not a web page.
+    before_you_open: Never double-click an .hta or .chm you were sent.
+    seriousness: critical
+    platforms: [windows, mac, linux]
+    extensions: [.hta, .htc, .chm, .hlp, .cnt, .hpj, .mht, .mhtml, .its]
+    added_by_misc: []
+
+  - id: web_pages_and_drawings
+    what_it_is: Web pages and SVG drawings saved as files.
+    why_risky: >-
+      They open in your browser, which limits what their code can do, so they are less dangerous than a program.
+      A web page sent as an attachment is still a classic phishing trick - a fake sign-in page that runs on your
+      own computer, where web filters do not see it.
+    before_you_open: Do not type a password into a page that arrived as an attachment.
+    seriousness: high
+    platforms: [windows, mac, linux]
+    extensions: []
+    added_by_misc: [.html, .htm, .xhtml, .svg]
+
+  - id: shortcuts_and_links
+    what_it_is: Shortcuts and saved links that point somewhere else.
+    why_risky: The icon can look like a document while the shortcut runs a command or opens a hostile site.
+    before_you_open: Look at where it points (Properties on Windows, Get Info on Mac) before you open it.
+    seriousness: high
+    platforms: [windows, mac, linux]
+    extensions: [.lnk, .url, .website, .scf, .shb, .shs, .settingcontent-ms, .search-ms, .library-ms,
+      .appcontent-ms, .xnk, .asx, .grp]
+    added_by_misc: [.desktop, .webloc, .inetloc, .fileloc]
+
+  - id: disk_images
+    what_it_is: Files that open as a whole extra drive.
+    why_risky: Everything inside appears as a fresh drive, which can hide programs, and on Windows the files inside may lose the warning that they came from the internet.
+    before_you_open: Do not open one you were not expecting. If you must, look at the list of files inside before opening any of them.
+    seriousness: high
+    platforms: [windows, mac, linux]
+    extensions: [.iso, .img, .vhd, .vhdx]
+    added_by_misc: [.vmdk]
+
+  - id: office_files_with_code
+    what_it_is: Office documents, databases and add-ins that can carry macros (small programs).
+    why_risky: A macro runs when you click "Enable content". Add-ins (.xll) and databases (Access) can run code as soon as they open.
+    before_you_open: Never click "Enable content" or "Enable macros" on a file you were sent. Ask for a PDF instead.
+    seriousness: high
+    platforms: [windows, mac]
+    extensions: [.xll, .ade, .adp, .mad, .maf, .mag, .mam, .maq, .mar, .mas, .mat, .mav, .maw, .mda, .mdb, .mde,
+      .mdt, .mdw, .mdz, .vsmacros, .fxp, .ops]
+    added_by_misc: [.docm, .dotm, .xlsm, .xltm, .xlam, .xla, .pptm, .potm, .ppam, .one, .iqy]
+
+  - id: system_settings_and_certificates
+    what_it_is: Files that change your computer's settings, or add a certificate it will trust.
+    why_risky: >-
+      One double-click can change the registry or a network setting. A certificate is not a seal of safety; it
+      decides who your computer believes. Installing a stranger's certificate can let its owner pose as any
+      website you visit, your bank included, and read what you send. A certificate on a program (a signature)
+      tells you who made it, never whether it is safe; signing keys get stolen.
+    before_you_open: Do not install one you were sent. Settings and certificates should come from your own IT person, set up in person.
+    seriousness: high
+    platforms: [windows, mac]
+    # ".inf" is quoted on purpose: unquoted, YAML reads it as the number infinity, not as text.
+    extensions: [.reg, ".inf", .ins, .isp, .theme, .prf, .udl, .wsb, .printerexport, .msc, .cer, .crt, .der, .webpnp]
+    added_by_misc: [.mobileconfig, .p7b, .pem]
+
+  - id: server_files
+    what_it_is: Files that run on a web server, and the settings files that tell a server what to run.
+    why_risky: Harmless on your desk, dangerous if they reach a website's upload folder, where they can make the server run code (OWASP).
+    before_you_open: Matters if you host a website or a shared folder; never let these be uploaded to one.
+    seriousness: high
+    platforms: [web servers]
+    extensions: [.asp, .aspx]
+    added_by_misc: [.php, .phtml, .php5, .pht, .jsp, .jspx, .htaccess, web.config]
+
+  - id: archives
+    what_it_is: Compressed folders.
+    why_risky: >-
+      Not dangerous to look inside; the risk is what is inside. A scan of the archive cannot see its contents
+      (Gmail blocks password-protected archives for that reason). Two tricks happen at unzip time: a "zip bomb"
+      expands until the disk is full (OWASP), and a name like ../../file can write outside the folder you chose.
+    before_you_open: >-
+      Unzip and look; do not block. First list the contents without extracting (most unzip tools have a "list"
+      or "test" option) and check the total size and that no name starts with ../ or a drive letter. Then
+      extract into a new, empty folder and run this list over what came out, before opening anything inside.
+      A password sent with the archive is a common trick to slip past mail scanners; the archive can still be
+      opened, but give what is inside the same look.
+    seriousness: medium
+    platforms: [windows, mac, linux]
+    extensions: []
+    added_by_misc: [.zip, .7z, .rar, .tar, .gz, .tgz, .bz2, .xz, .zst]
+
+  - id: blocked_but_mostly_data
+    what_it_is: Types Outlook blocks that are mostly data, logs or old formats.
+    why_risky: Low on their own; listed because a harmful file can be renamed to any of them.
+    before_you_open: If you did not expect one, ask the sender what it is.
+    seriousness: low
+    platforms: [windows]
+    extensions: [.tmp, .pst, .plg, .mau, .mcf, .cdxml, .vsw]
+    added_by_misc: []
+
+your_expected_list:
+  # Give the Guard Dog the approved list ahead of time. A file you expected, from the place you expected,
+  # with the fingerprint you expected, goes through quietly whatever its type. The dog barks at the rest.
+  # This follows a published idea: application allowlisting (NIST SP 800-167, "Guide to Application
+  # Whitelisting") - allow what you named, question everything else.
+  #
+  # The list is written by YOU, never by the file. A file describing itself is a claim, not proof.
+  # What this list checks: is this the file I expected? What it cannot check: whether the file then
+  # behaves the way it promised. Watching a file act needs a sandbox, which a list cannot be.
+  how_to_get_a_fingerprint: >-
+    A fingerprint (SHA-256) is a code computed from every byte of the file; change one byte and it changes.
+    Windows PowerShell - Get-FileHash <file>. Mac - shasum -a 256 <file>. Linux - sha256sum <file>.
+    Many makers publish the fingerprint beside the download; if theirs matches yours, it is their file.
+  how_to_write_it: >-
+    Copy the template below once per file you expect, fill in the four lines, and keep it here or in a file of
+    your own beside this one. A checker should let a file through quietly only when its fingerprint matches.
+  template:
+    - name: "the installer for the accounting program"
+      fingerprint: "<SHA-256 from the maker's download page>"
+      came_from: "https://the-maker's-own-site/download"
+      expected_to: "install the accounting program; ask for admin permission once"
+
+name_tricks:   # from OWASP unless marked misc; these fool people and simple filters, whatever the type
+
+  - id: double_extension
+    looks_like: invoice.pdf.exe
+    why_risky: >-
+      With extensions hidden, it shows as "invoice.pdf". Only the last extension counts. Flag it when a
+      document-looking extension (pdf, doc, docx, xls, xlsx, jpg, png, txt) sits before a listed one.
+    source: owasp
+
+  - id: mixed_case
+    looks_like: report.ExE
+    why_risky: >-
+      Slips past a check that only looks for lower case. Flag it only when the extension is on this list;
+      Report.Pdf is just a capital letter.
+    source: owasp
+
+  - id: hidden_stream
+    looks_like: "photo.jpg:payload.exe  (a name with a colon in it)"
+    why_risky: >-
+      On Windows drives, a second hidden file can ride inside the first. Folder listings do not show these
+      streams; a name with a colon in it is the visible sign. On Windows, "dir /r" lists the hidden streams.
+    source: owasp
+
+  - id: reversed_text
+    looks_like: "invoice_[U+202E]cod.exe  - shown on screen as invoice_exe.doc"
+    why_risky: >-
+      [U+202E] stands for an invisible character (right-to-left override) that reverses everything after it on
+      screen. The real name ends in .exe. A checker should flag any name containing U+202E, U+202D, U+2066-U+2069.
+    source: misc
+
+  - id: leading_dot
+    looks_like: .config
+    why_risky: >-
+      Hidden by default on Mac and Linux, and where files that run automatically tend to live. Common and usually
+      fine on a developer's machine: a checker should mention these, not alarm about them. Hidden folders count too.
+    source: owasp
+
+  - id: padded_name
+    looks_like: "document.pdf                              .exe"
+    why_risky: Five or more spaces in a row push the real extension out of sight in a narrow window.
+    source: misc
+
+version_history:
+  - version: "1.0"
+    date: 2026-12-03
+    what: >-
+      First public release (the drafts below were never published). The Puppy is now PUPPY.yaml, the recipe for
+      building a Guard Dog, in place of a frozen copy of draft 0.1.
+    why: Release decision by the owner of MISC - "Guard-Dog is version 1; puppy should simply be a YAML that will build a Guard-Dog."
+  - version: "0.3 (draft)"
+    date: 2026-12-03
+    what: >-
+      Web pages and SVG drawings moved to their own group (high, not critical: a browser limits them). Header
+      explains whole-name entries, empty extension lists, the platforms field, and that CVSS words are borrowed,
+      not computed. Name tricks made checkable - the invisible character named by its code, the colon as the
+      only visible sign of a hidden stream, five or more spaces; when to flag a double extension, mixed case and a
+      leading dot (from a second test build). How to write your_expected_list added.
+    why: >-
+      A test build - a separate AI built a checker from this file alone; it caught all 12 risky stand-ins and
+      passed both clean files - and that AI's 12 notes on what was unclear.
+  - version: "0.2 (draft)"
+    date: 2026-12-03
+    what: >-
+      Added who we are and the rule this file serves (transparency, not trust); your_expected_list (allow what you named ahead of time,
+      by fingerprint); archives now say unzip-and-look, with the two unzip-time tricks to check; certificates
+      explain that a certificate decides who your computer believes and a signature names the maker, not safety.
+      Version 0.1 frozen beside this file as PUPPY_FILE_TYPES.yaml.
+    why: Review by the owner of MISC on the first draft.
+  - version: "0.1 (draft)"
+    date: 2026-12-03
+    what: First draft - every type on the Outlook and Gmail block lists, MISC additions kept apart, OWASP name tricks.
+    why: First draft.
