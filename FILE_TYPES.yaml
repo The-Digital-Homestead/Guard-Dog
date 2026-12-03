@@ -1,5 +1,5 @@
 # FILE_TYPES.yaml - The Homestead's Guard Dog: file types that deserve a sniff before you open them
-# The Digital Homestead by MISC - Own Your Stack - version 1.0 (2026-12-03) - CC BY 4.0
+# The Digital Homestead by MISC - Own Your Stack - version 1.1 (2026-12-03) - CC BY 4.0
 #
 # WHO WE ARE
 #   MISC builds AI workflows that the people using them own: plain files, any app, their own hardware.
@@ -17,8 +17,10 @@
 #   Guard Dog from the published sources, step by step, with a check at every step.
 #
 # HOW TO USE THIS FILE
-#   A person can read it top to bottom. An AI can read it and build a checker for your own computer
-#   (Windows, Mac or Linux). Nothing in this file runs; it is a list, written in plain words.
+#   Best use: give it to an AI agent as an intake rule - "Before you read any file that lands in my intake
+#   folder, check it against FILE_TYPES.yaml and stop if it is critical or high." A person can also read it
+#   top to bottom, or have an AI build a checker for their own computer (Windows, Mac or Linux).
+#   Nothing in this file runs; it is a list, written in plain words.
 #
 # WHERE THE LIST COMES FROM (cited, not invented)
 #   outlook - Microsoft, "Blocked attachments in Outlook" (133 types)
@@ -45,11 +47,18 @@
 rules:
   - "Not on this list does not mean safe. This list says where to look first, nothing more."
   - "An extension is a label, not proof. Anyone can rename a file. Check what a file really is before
-     trusting its name (on Mac or Linux the 'file' command; on any system, open it in a plain text editor)."
+     trusting its name. On Mac or Linux - the 'file' command. On Windows (PowerShell) - Format-Hex <file> |
+     Select-Object -First 1 shows the first bytes; a Windows program starts with the letters MZ, whatever its
+     name says. Do not open a large unknown file in Notepad. You may look up a file's fingerprint (SHA-256)
+     with an online checker, but never upload the file itself."
   - "Blocking by list is weak protection on its own (OWASP). Where you can, allow only the few types you
      expect, and question everything else."
   - "For an AI building a checker from this file: read every extension as text. Some YAML readers turn an
      unquoted .inf into the number infinity; it is quoted below for that reason."
+  - "For an AI building a checker: a file name may hold characters the screen cannot show (the reversed-text
+     trick uses one). On Windows, a Python checker that prints such a name can crash on the very file it should
+     report. Print names safely (run Python with -X utf8, or print repr(name)), and if the checker fails on any
+     file, report that file instead of stopping."
   - "Your computer may hide extensions. Turn on 'show file extensions' so invoice.pdf.exe looks like what it is."
 
 file_types:
@@ -184,6 +193,8 @@ file_types:
     added_by_misc: []
 
 your_expected_list:
+  # FOR HIGH-STAKES OR RECURRING FILES ONLY - your own automation scripts, the accounting installer, anything an
+  # AI agent will run on a schedule. Nobody fingerprints every routine update; an empty list is not a failure.
   # Give the Guard Dog the approved list ahead of time. A file you expected, from the place you expected,
   # with the fingerprint you expected, goes through quietly whatever its type. The dog barks at the rest.
   # This follows a published idea: application allowlisting (NIST SP 800-167, "Guide to Application
@@ -248,6 +259,14 @@ name_tricks:   # from OWASP unless marked misc; these fool people and simple fil
     source: misc
 
 version_history:
+  - version: "1.1"
+    date: 2026-12-03
+    what: >-
+      Best use named first - an AI agent's intake rule (check every incoming file, stop on critical or high).
+      Windows way to see what a file really is (Format-Hex, the MZ mark) in place of opening it in Notepad;
+      fingerprint lookups allowed, uploads never. your_expected_list marked for high-stakes or recurring files only.
+      New rule for AI builders - print file names safely; on Windows a checker can crash on the reversed-text file.
+    why: An outside critique, weighed point by point; the accepted points only.
   - version: "1.0"
     date: 2026-12-03
     what: >-

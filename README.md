@@ -18,13 +18,23 @@ checker for your computer (Windows, Mac or Linux). Nothing leaves your machine.
 
 ## How to use it
 1. Download `FILE_TYPES.yaml`.
-2. Read the groups marked `critical` first. That is most of the value.
-3. Optional: paste it into your AI assistant and ask: *"Build me a checker from this list for my computer. Read every
-   extension as text. Report what it finds; never delete or move anything."*
-4. Add the programs you expect to `your_expected_list`, with the fingerprint from the maker's download page, so the
-   dog stops barking at the files you already approved.
+2. **Best use - make it your AI agent's intake rule.** If an AI reads files for you, give it the list and tell it:
+   *"Before you read any file that lands in my intake folder, check it against FILE_TYPES.yaml and stop if it is
+   critical or high."*
+3. Read the groups marked `critical` yourself. That is most of the value for a person.
+4. Optional: ask your AI to *"Build me a checker from this list for my computer. Read every extension as text. Report
+   what it finds; never delete or move anything."*
+5. For high-stakes or recurring files only (your own automation scripts, the accounting installer), add them to
+   `your_expected_list` with the maker's fingerprint. An empty list is fine.
+
+**If you can run professional tools, use them too.** The `file` command, exiftool and your computer's own security
+software know far more than any list. The Guard Dog is for the first look, by anyone, on any machine.
 
 **A clean result means "nothing on this list was found", never "safe".**
+
+**Every list has holes, ours included.** Well-built protection still gets gaps, and good teams find and patch them.
+When you find a type this list misses, add it to your own copy, marked as your addition so it stays apart from
+the published lists, and keep going.
 
 ## Where the list comes from
 Every type in the `extensions` fields is on Microsoft Outlook's block list (133 types) or Gmail's (54 types). Types
@@ -50,6 +60,7 @@ and help building your own local stack, **The Digital Homestead Raising**.
 **MISC, The Digital Homestead**. See [`LICENSE.md`](LICENSE.md).
 
 ## Version history
+- **1.1 (2026-12-03):** the best use comes first: an AI agent's intake rule. A Windows way to see what a file really is, without opening it in Notepad. The approved list is now marked for high-stakes or recurring files only. Every list has holes, ours included: when you find one, add it to your copy as your own. A new rule for AI builders: print file names safely, because on Windows a checker can crash on the very file that hides a reversed name (found in our own small-model test setup). Why: an outside critique, weighed point by point.
 - **1.0 (2026-12-03):** first public release. Before release, two separate AIs each built a checker from `FILE_TYPES.yaml` alone and ran it on 14 harmless stand-in files: both caught all 12 named like risky types and passed the 2 clean ones. Their notes on what was unclear were fixed before release.
 
 ---
